@@ -38,7 +38,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       pages: write
-      deployments: write
       id-token: write
     concurrency:
       group: pages
@@ -50,6 +49,13 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+
+  cleanup:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      deployments: write
+    steps:
       - name: Delete obsolete demo deployments
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
