@@ -7,7 +7,6 @@
 Big Trip is an HTML Academy training project for the browser: plan travel events, organise dates, and keep track of trip expenses. Kept in my portfolio as an example of my early web development work.
 
 [![CI](https://github.com/murpiano/_big-trip/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_big-trip/actions/workflows/check.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
 [Demo](https://murpiano.github.io/_big-trip/)
 
@@ -26,7 +25,7 @@ Big Trip is an HTML Academy training project for the browser: plan travel events
 
 This is the second of three projects I built at HTML Academy in 2024, written from April to June on the course [JavaScript. Client application architecture](https://htmlacademy.ru/intensive/ecmascript). Mentor [Arthur Litovko](https://htmlacademy.ru/profile/id6927) reviewed the pull requests. HTML Academy supplied the markup, styles and base framework; I implemented the application logic and its integration.
 
-The reviewed original is preserved in [htmlacademy-ecmascript/2483435-big-trip-23](https://github.com/htmlacademy-ecmascript/2483435-big-trip-23). This portfolio copy includes small maintenance fixes and an independent demo. The demo builds from this repository's current `master` branch. The MIT license covers my contributions; course-provided assets and framework retain their original attribution.
+The reviewed original is preserved in [htmlacademy-ecmascript/2483435-big-trip-23](https://github.com/htmlacademy-ecmascript/2483435-big-trip-23). This portfolio copy includes small maintenance fixes and an independent demo. The demo builds from this repository's current `master` branch.
 
 ### Trip planner and storage
 
