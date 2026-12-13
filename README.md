@@ -9,6 +9,8 @@ Big Trip is a browser trip planner for organising travel events, dates and expen
 [![CI](https://github.com/murpiano/_big-trip/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_big-trip/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
+[Demo](https://murpiano.github.io/_big-trip/)
+
 [Features](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Limitations](#rough-edges)
 
 ## What you can do
@@ -21,15 +23,17 @@ This was the second of three projects I built at HTML Academy, from April to Jun
 
 The TypeScript application follows the model–view–presenter pattern. Models hold events, destinations, offers, filters and sorting; views render markup; presenters connect user actions to data updates. Observable models notify presenters when the list or an individual event needs refreshing.
 
-The API service converts the server's snake_case fields to camelCase and back. Forms keep an editable copy of an event, use flatpickr for dates, validate price and destination, and disable actions while saving. Failed requests leave the form available for another attempt. Requests time out after 15 seconds instead of leaving the page waiting indefinitely.
+The default demo uses a sample trip and saves changes in browser storage, so visitors have independent trips. The original API service remains available as an optional mode and converts the server's snake_case fields to camelCase and back. Forms keep an editable copy of an event, use flatpickr for dates, validate price and destination, and disable actions while saving. Failed requests leave the form available for another attempt. Requests time out after 15 seconds instead of leaving the page waiting indefinitely.
 
 ## Install
 
 ### For users
 
-Use the local setup below. The [original academy demonstration](https://htmlacademy-ecmascript.github.io/2483435-big-trip-23/19/) is an older course build; its data server did not respond during the latest check, so it is not presented as a working demo.
+[Demo](https://murpiano.github.io/_big-trip/)
 
-When the server is available, choose **New event**, select a destination and dates, enter a price, and press **Save**. Use **Cancel** or Escape to discard a new event.
+Open the demo to explore a sample trip. Choose **New event**, select a destination and dates, enter a price, and press **Save**. Use **Cancel** or Escape to discard a new event.
+
+Changes stay in this browser and survive a reload; they are not sent to a server or shared with other visitors. Clearing this site's browser data restores the sample trip. If browser storage is blocked or full, saving fails and the form stays open.
 
 ### For developers
 
@@ -46,7 +50,11 @@ The development server opens the app in a browser. Run `npm run build` to genera
 
 ## Requirements
 
-A modern browser and network access to the HTML Academy API at `https://23.objects.htmlacademy.pro/big-trip` are required to load and save trip data.
+Use a modern browser with site storage enabled to save changes. The demo needs no academy server or account; an internet connection is needed to open the hosted site.
+
+## Configuration
+
+The default mode is the local demo. Append `?source=api` to the page URL to use the original HTML Academy server at `https://23.objects.htmlacademy.pro/big-trip`. This mode shares the original course trip with other users and requires the academy server to be available.
 
 ## Testing
 
@@ -56,12 +64,12 @@ npx tsc --noEmit
 npm run build
 ```
 
-GitHub Actions runs these checks on pull requests and pushes to `master`. Browser checks cover sorting, form validation, saving and cancellation using isolated API fixtures. There is no committed automated test suite; `npm test` remains the original placeholder and exits with an error.
+GitHub Actions runs these checks on pull requests and pushes to `master`, then publishes successful `master` builds to GitHub Pages. Browser checks cover sorting, form validation, saving and cancellation using isolated API fixtures. There is no committed automated test suite; `npm test` remains the original placeholder and exits with an error.
 
 ## Rough edges
 
-- The app depends on an external academy server. If it is unavailable, the page displays a loading error; there is no offline mode.
-- The original shared API configuration means users of this copy read and modify the same trip. Do not enter private travel plans.
+- Demo changes are stored only in the current browser; there is no account, cross-device sync or backup.
+- The optional academy API did not respond during the latest check. Its [original course demonstration](https://htmlacademy-ecmascript.github.io/2483435-big-trip-23/19/) is an older build; do not enter private travel plans in the shared API mode.
 - Event and offer sorting are not implemented; those controls are disabled.
 - The supplied layout is intended for wide screens and is not optimised for phones.
 - The MIT license covers the author's contributions. Course-provided assets and framework retain their original attribution; this repository does not claim authorship of them.

@@ -70,6 +70,7 @@ export function getFormTemplate(data: State, models: Models, isNewPoint: boolean
     </button>
     </header>
     <section class="event__details">
+    <p class="event__section-title" role="alert" data-form-error></p>
 
     ${createOffersTemplate(point, models)}
 

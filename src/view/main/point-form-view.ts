@@ -147,7 +147,12 @@ export default class PointFormView extends AbstractStatefulView<State> {
       return;
     }
 
-    const isNotEmptyDates = this._state.dateFrom !== '' && this._state.dateTo !== '';
+    const isNotEmptyDates =
+      Number.isFinite(Date.parse(this._state.dateFrom)) && Date.parse(this._state.dateTo) > Date.parse(this._state.dateFrom);
+    const error = this.#form.querySelector<HTMLElement>('[data-form-error]');
+    if (error) {
+      error.textContent = isNotEmptyDates ? '' : 'Choose both dates. The end must be after the start.';
+    }
     const isCorrectPrice = this._state.basePrice > AllowedPrice.MIN && this._state.basePrice < AllowedPrice.MAX;
     if (isNotEmptyDates && isCorrectPrice) {
       this.#formSubmitHandler(this.parseStateToPoint());
