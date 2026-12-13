@@ -25,7 +25,7 @@ Big Trip is an HTML Academy training project for the browser: plan travel events
 
 This is the second of three projects I built at HTML Academy in 2024, written from April to June on the course [JavaScript. Client application architecture](https://htmlacademy.ru/intensive/ecmascript). Mentor [Arthur Litovko](https://htmlacademy.ru/profile/id6927) reviewed the pull requests. HTML Academy supplied the markup, styles and base framework; I implemented the application logic and its integration.
 
-The reviewed original is preserved in [htmlacademy-ecmascript/2483435-big-trip-23](https://github.com/htmlacademy-ecmascript/2483435-big-trip-23). This portfolio copy includes small maintenance fixes and an independent demo. The demo builds from this repository's current `master` branch.
+The reviewed original is preserved in [htmlacademy-ecmascript/2483435-big-trip-23](https://github.com/htmlacademy-ecmascript/2483435-big-trip-23). This portfolio copy includes small maintenance fixes and an independent demo. The demo builds from this repository's current `main` branch.
 
 ### Trip planner and storage
 
@@ -72,7 +72,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-GitHub Actions runs these checks on pull requests and pushes to `master`, then publishes successful `master` builds to GitHub Pages. Browser checks cover filters, sorting, form validation, creation, editing, deletion, favourites, persistence and save failure recovery. There is no committed automated test suite; `npm test` remains the original placeholder and exits with an error.
+GitHub Actions runs these checks on pull requests and pushes to `main`, then publishes successful `main` builds to GitHub Pages. Browser checks cover filters, sorting, form validation, creation, editing, deletion, favourites, persistence and save failure recovery. There is no committed automated test suite; `npm test` remains the original placeholder and exits with an error.
 
 ## Rough edges
 
