@@ -77,6 +77,7 @@ export default class PointPresenter {
   }
 
   destroy() {
+    document.removeEventListener('keydown', this.#escKeydownHandler);
     remove(this.#pointComponent);
     remove(this.#pointEditComponent);
   }
@@ -169,7 +170,7 @@ export default class PointPresenter {
   };
 
   #escKeydownHandler = (evt: KeyboardEvent) => {
-    if (evt.key === 'Escape') {
+    if (evt.key === 'Escape' && !this.#pointEditComponent?._state.isDisabled) {
       evt.preventDefault();
       if (this.#pointEditComponent) {
         if (this.#point) {

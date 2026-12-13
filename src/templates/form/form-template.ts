@@ -8,13 +8,13 @@ import { createPointsTypesListTemplate } from './point-types-template';
 import { pointDataForTemplate } from './point-data-for-templates';
 import he from 'he';
 import type { Models } from '../../model/create-models';
-import { FormName } from '../../const';
+import { AllowedPrice, FormName } from '../../const';
 
 export function getFormTemplate(data: State, models: Models, isNewPoint: boolean) {
   const point = pointDataForTemplate(data, models, isNewPoint);
 
   return `<li class="trip-events__item">
-  <form class="event event--edit" action="#" method="post" disabled>
+  <form class="event event--edit" action="#" method="post">
   <header class="event__header">
     <div class="event__type-wrapper">
       <label class="event__type  event__type-btn" for="event-type-toggle-1">
@@ -48,10 +48,10 @@ export function getFormTemplate(data: State, models: Models, isNewPoint: boolean
 
   <div class="event__field-group  event__field-group--time">
   <label class="visually-hidden" for="event-start-time">From</label>
-  <input class="event__input  event__input--time" id="event-start-time" type="text" name="event-start-time" value="${he.escape(point.timeStart)}" ${point.isDisabled ? 'disabled' : ''}>
+  <input class="event__input  event__input--time" id="event-start-time" type="text" name="event-start-time" required value="${he.escape(point.timeStart)}" ${point.isDisabled ? 'disabled' : ''}>
   &mdash;
   <label class="visually-hidden" for="event-end-time">To</label>
-  <input class="event__input  event__input--time" id="event-end-time" type="text" name="event-end-time" value="${he.escape(point.timeEnd)}" ${point.isDisabled ? 'disabled' : ''}>
+  <input class="event__input  event__input--time" id="event-end-time" type="text" name="event-end-time" required value="${he.escape(point.timeEnd)}" ${point.isDisabled ? 'disabled' : ''}>
   </div>
 
   <div class="event__field-group  event__field-group--price">
@@ -59,12 +59,12 @@ export function getFormTemplate(data: State, models: Models, isNewPoint: boolean
         <span class="visually-hidden">Price</span>
         &euro;
       </label>
-      <input class="event__input  event__input--price" id="event-price-1" type="number" name="${FormName.PRICE}" value="${point.basePrice}" ${point.isDisabled ? 'disabled' : ''}>
+      <input class="event__input  event__input--price" id="event-price-1" type="number" required min="${AllowedPrice.MIN + 1}" max="${AllowedPrice.MAX - 1}" step="1" name="${FormName.PRICE}" value="${point.basePrice}" ${point.isDisabled ? 'disabled' : ''}>
     </div>
 
-    <button class="event__save-btn  btn  btn--blue" type="submit" >${point.isSaving ? 'Saving...' : 'Save'}</button>
-    <button class="event__reset-btn" type="reset" >${point.isDeleting ? 'Deleting...' : point.cancelButton}</button>
-    ${point.startHiding}<button class="event__rollup-btn" type="button"> ${point.endHiding}
+    <button class="event__save-btn  btn  btn--blue" type="submit" ${point.isDisabled ? 'disabled' : ''}>${point.isSaving ? 'Saving...' : 'Save'}</button>
+    <button class="event__reset-btn" type="reset" ${point.isDisabled ? 'disabled' : ''}>${point.isDeleting ? 'Deleting...' : point.cancelButton}</button>
+    ${point.startHiding}<button class="event__rollup-btn" type="button" ${point.isDisabled ? 'disabled' : ''}> ${point.endHiding}
 
     <span class="visually-hidden">Open event</span>
     </button>

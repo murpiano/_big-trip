@@ -27,9 +27,12 @@ export function typeChangeHandler(view: View, evt: Event) {
 }
 
 export function destinationChangeHandler(view: View, evt: Event, models: Models) {
-  const select = (evt.target as HTMLInputElement).value;
+  const input = evt.target as HTMLInputElement;
+  const select = input.value;
+  input.setCustomValidity('');
 
   if (!models.destinationsModel.allDestinationsNames.includes(select)) {
+    input.setCustomValidity('Choose a destination from the list.');
     return;
   }
 

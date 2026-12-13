@@ -5,7 +5,7 @@ import type { SortType } from '../../types/common';
 
 const createSortTemplate = (type: SortType, isActive: boolean): string => `
 <div class="trip-sort__item  trip-sort__item--${type}">
-<input id="sort-${type}" class="trip-sort__input visually-hidden" type="radio" name="trip-sort" value="${type}" ${isActive ? 'checked' : ''}>
+<input id="sort-${type}" class="trip-sort__input visually-hidden" type="radio" name="trip-sort" value="${type}" ${isActive ? 'checked' : ''} ${type === 'event' || type === 'offers' ? 'disabled' : ''}>
 <label class="trip-sort__btn" for="sort-${type}">${upperCaseLetter(type)}</label>
 </div>
 `;

@@ -56,6 +56,10 @@ export default class PointFormView extends AbstractStatefulView<State> {
   }
 
   removeElement() {
+    this.dateStart?.destroy();
+    this.dateFinish?.destroy();
+    this.dateStart = null;
+    this.dateFinish = null;
     super.removeElement();
   }
 
@@ -113,7 +117,9 @@ export default class PointFormView extends AbstractStatefulView<State> {
         case FormName.DESTINATION:
           return this.#destinationChangeHandler(evt);
         default:
-          return this.#selectedOffersHandler(evt);
+          if (input.name.startsWith('event-offer-')) {
+            return this.#selectedOffersHandler(evt);
+          }
       }
     }
   };
@@ -122,8 +128,13 @@ export default class PointFormView extends AbstractStatefulView<State> {
   #destinationChangeHandler: EventListener = (evt) => destinationChangeHandler(this, evt, this.#models);
   #selectedOffersHandler: EventListener = (evt) => selectedOffersHandler(this, evt);
 
-  #setDateFrom = () => setEventStart(this);
-  #setDateTo = () => setEventFinish(this);
+  #setDateFrom = () => {
+    this.dateStart = setEventStart(this);
+  };
+
+  #setDateTo = () => {
+    this.dateFinish = setEventFinish(this);
+  };
 
   reset(point: Point) {
     this.updateElement(this.parsePointToState(point));
@@ -131,6 +142,10 @@ export default class PointFormView extends AbstractStatefulView<State> {
 
   #formSubmittingHandler: EventListener = (evt) => {
     evt.preventDefault();
+
+    if (this._state.isDisabled || !this.#form?.reportValidity()) {
+      return;
+    }
 
     const isNotEmptyDates = this._state.dateFrom !== '' && this._state.dateTo !== '';
     const isCorrectPrice = this._state.basePrice > AllowedPrice.MIN && this._state.basePrice < AllowedPrice.MAX;
@@ -141,6 +156,9 @@ export default class PointFormView extends AbstractStatefulView<State> {
 
   #formDeleteHandler: EventListener = (evt) => {
     evt.preventDefault();
+    if (this._state.isDisabled) {
+      return;
+    }
     if (this.#isNewPoint === true) {
       this.#deleteButtonClickHandler();
     } else {
