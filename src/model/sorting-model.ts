@@ -19,15 +19,15 @@ export default class SortingModel extends Observable<UpdateType.MINOR, SortType>
 
   getSortedPoints = (points: Point[], sortType: SortType) => {
     if (sortType === 'event' || sortType === 'offers') {
-      return points;
+      return [...points];
     }
     switch (sortType) {
       case 'day':
-        return points.sort(daySort);
+        return [...points].sort(daySort);
       case 'time':
-        return points.sort(timeSort);
+        return [...points].sort(timeSort);
       case 'price':
-        return points.sort(priceSort);
+        return [...points].sort(priceSort);
     }
   };
 }

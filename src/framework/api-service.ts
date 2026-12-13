@@ -29,10 +29,15 @@ export default class ApiService {
   async _load({ url, method = 'GET', body = null, headers = new Headers() }: Config) {
     headers.append('Authorization', this._authorization);
 
-    const response = await fetch(`${this._endPoint}/${url}`, { method, body, headers });
-
-    ApiService.checkStatus(response);
-    return response;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(`${this._endPoint}/${url}`, { method, body, headers, signal: controller.signal });
+      ApiService.checkStatus(response);
+      return response;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   /**

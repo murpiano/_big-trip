@@ -4,8 +4,7 @@ import type { View } from '../point-form';
 import { appDay } from './time';
 
 export function setEventStart(view: View) {
-  flatpickr(view.element.querySelectorAll('.event__input--time')[0], {
-    minDate: 'today',
+  return flatpickr(view.element.querySelector<HTMLInputElement>('#event-start-time')!, {
     static: false,
     enableTime: true,
     time_24hr: true,
@@ -14,6 +13,9 @@ export function setEventStart(view: View) {
   });
 
   function startDateChangeHandler([userDate]: Date[]) {
+    if (!userDate) {
+      return;
+    }
     const start = appDay(userDate);
     const finish = appDay(view._state.dateTo);
 
@@ -30,7 +32,7 @@ export function setEventStart(view: View) {
 export function setEventFinish(view: View) {
   const currentStartDate = view._state.dateFrom === '' ? 'today' : appDay(view._state.dateFrom).toString();
 
-  flatpickr(view.element.querySelectorAll('.event__input--time')[1], {
+  return flatpickr(view.element.querySelector<HTMLInputElement>('#event-end-time')!, {
     minDate: currentStartDate,
     static: false,
     enableTime: true,
@@ -40,11 +42,14 @@ export function setEventFinish(view: View) {
   });
 
   function finishDateChangeHandler([userDate]: Date[]) {
+    if (!userDate) {
+      return;
+    }
     const start = appDay(view._state.dateFrom);
     const finish = appDay(userDate);
 
     if (start >= finish) {
-      view._state.dateFrom = start.subtract(5, 'minute').toString();
+      view._state.dateFrom = finish.subtract(5, 'minute').toString();
     }
 
     view.updateElement({

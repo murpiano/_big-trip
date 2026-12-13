@@ -93,7 +93,7 @@ export default class NewPointPresenter {
   };
 
   #escKeydownHandler = (evt: KeyboardEvent) => {
-    if (evt.key === 'Escape') {
+    if (evt.key === 'Escape' && !this.#pointNewComponent?._state.isDisabled) {
       evt.preventDefault();
       this.destroy();
     }
